@@ -1,3 +1,8 @@
+<img width="1775" height="916" alt="image" src="https://github.com/user-attachments/assets/81e13e62-e805-41e5-aa79-0d18b0532bf6" />
+<img width="1381" height="586" alt="image" src="https://github.com/user-attachments/assets/30a23ccc-3c2e-40a0-ae67-880bc8345dd4" />
+<img width="1222" height="377" alt="image" src="https://github.com/user-attachments/assets/c526f049-04eb-4f4e-b45c-f55e4468a48c" />
+
+
 # AWS Continuous Integration Demo
 
 ## Set Up GitHub Repository

@@ -2,6 +2,20 @@
 <img width="1381" height="586" alt="image" src="https://github.com/user-attachments/assets/30a23ccc-3c2e-40a0-ae67-880bc8345dd4" />
 <img width="1222" height="377" alt="image" src="https://github.com/user-attachments/assets/c526f049-04eb-4f4e-b45c-f55e4468a48c" />
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    Dev[Developer Push] -->|GitHub App Webhook| GH[GitHub Repository]
+    GH -->|Source Stage| CP[AWS CodePipeline]
+    CP -->|Build Stage| CB[AWS CodeBuild]
+    SSM[(AWS Systems Manager<br/>Parameter Store)] -.->|Encrypted Secrets| CB
+    CB -->|1. pytest Unit Tests| CB
+    CB -->|2. Docker Build & Push| DH[(DockerHub Registry)]
+    CP -->|Deploy Stage| CD[AWS CodeDeploy]
+    CD -->|Lifecycle Hooks| EC2[Amazon EC2 Ubuntu 24.04<br/>Docker Runtime :5000]
+    DH -.->|Pull Latest Image| EC2
+
 
 # AWS Continuous Integration Demo
 

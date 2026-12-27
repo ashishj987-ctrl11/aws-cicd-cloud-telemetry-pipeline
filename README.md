@@ -16,7 +16,7 @@ flowchart LR
     CD -->|Lifecycle Hooks| EC2[Amazon EC2 Ubuntu 24.04<br/>Docker Runtime :5000]
     DH -.->|Pull Latest Image| EC2
 ```
-
+```
 aws-cicd-cloud-telemetry-pipeline/
 ├── README.md
 ├── app.py               # Multi-route Flask telemetry microservice & UI dashboard
@@ -27,7 +27,7 @@ aws-cicd-cloud-telemetry-pipeline/
 ├── appspec.yml          # AWS CodeDeploy CD instructions & file permissions
 ├── start_container.sh   # Pulls latest DockerHub image and runs container on port 5000
 └── stop_container.sh    # Idempotent cleanup of previous running container
-
+```
 
 # AWS Continuous Integration Demo
 

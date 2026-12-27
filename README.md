@@ -46,7 +46,7 @@ aws-cicd-cloud-telemetry-pipeline/
 └── stop_container.sh    # Idempotent cleanup of previous running container
 ```
 
-# AWS Continuous Integration Demo
+# Step-by-Step CI/CD Setup Guide
 
 ## Set Up GitHub Repository
 

@@ -104,3 +104,23 @@ In this final step, we'll trigger the CI process by making a change to our GitHu
 - Head over to the AWS CodePipeline console and navigate to your pipeline.
 - You should see the pipeline automatically kick off as soon as it detects the changes in your repository.
 - Sit back and relax while AWS CodePipeline takes care of the rest. It will fetch the latest code, trigger the build process with AWS CodeBuild, and deploy the application if you configured the deployment stage.
+
+### Configure AWS CodeDeploy (Continuous Deployment)
+
+1. **Create IAM Roles:**
+   * Create **`CodeDeploy-Service-Role`** with the `AWSCodeDeployRole` managed policy.
+   * Create **`EC2-CodeDeploy-Role`** with S3 read permissions and attach it as an Instance Profile to your EC2 server.
+2. **Prepare the EC2 Target (`cloud-telemetry-server`):**
+   * Launch an Ubuntu EC2 instance tagged `Name=cloud-telemetry-server` and allow inbound traffic on port `5000`.
+   * Install **Docker** and the **AWS CodeDeploy Agent** (`codedeploy-agent`) on the instance.
+3. **Create CodeDeploy Application & Deployment Group:**
+   * In AWS CodeDeploy, create an application named `cloud-telemetry-app` (Compute platform: **EC2/On-premises**).
+   * Create a deployment group (`cloud-telemetry-prod-group`) targeting the EC2 tag `Name=cloud-telemetry-server`.
+4. **Connect Deploy Stage to CodePipeline:**
+   * Edit `cloud-telemetry-cicd-pipeline`, add a **Deploy** stage using **AWS CodeDeploy**, and select `cloud-telemetry-app` and `cloud-telemetry-prod-group`.
+
+### Verify End-to-End CI/CD Deployment
+
+1. Push any code update to the `main` branch on GitHub.
+2. Confirm **Source**, **Build**, and **Deploy** all turn green in **AWS CodePipeline**.
+3. Open `http://<EC2-PUBLIC-IP>:5000` in your browser and verify the live dashboard, `/health`, and `/api/info` endpoints.

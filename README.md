@@ -1,3 +1,20 @@
+## 🚀 End-to-End CI/CD Pipeline Architecture
+
+This project implements a fully automated **Continuous Integration and Continuous Deployment (CI/CD)** pipeline on AWS using **AWS CodePipeline**, **AWS CodeBuild**, and **AWS CodeDeploy** to deploy a containerized Python Flask telemetry application onto **Amazon EC2**.
+
+### Pipeline Stages
+1. **Source (`GitHub`):** Pushing code to the `main` branch automatically triggers `cloud-telemetry-cicd-pipeline`.
+2. **Build / CI (`AWS CodeBuild`):** Uses `buildspec.yml` to install dependencies, run automated unit tests (`test_app.py`), build the Docker image from `Dockerfile`, and push the image to container registry / package deployment artifacts.
+3. **Deploy / CD (`AWS CodeDeploy`):** Uses `appspec.yml` and lifecycle hook scripts (`stop_container.sh` and `start_container.sh`) to gracefully stop the previous container and launch the updated container on the `cloud-telemetry-server` EC2 instance (port `5000`).
+
+### Verification & Health Checks
+Once deployment succeeds, the live application is verified across three endpoints:
+* `/` — Live Cloud Telemetry Dashboard
+* `/health` — Application health check endpoint
+* `/api/info` — Runtime and instance metadata endpoint
+
+
+
 <img width="1775" height="916" alt="image" src="https://github.com/user-attachments/assets/81e13e62-e805-41e5-aa79-0d18b0532bf6" />
 <img width="1381" height="586" alt="image" src="https://github.com/user-attachments/assets/30a23ccc-3c2e-40a0-ae67-880bc8345dd4" />
 <img width="1222" height="377" alt="image" src="https://github.com/user-attachments/assets/c526f049-04eb-4f4e-b45c-f55e4468a48c" />

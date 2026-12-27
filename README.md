@@ -15,6 +15,18 @@ flowchart LR
     CP -->|Deploy Stage| CD[AWS CodeDeploy]
     CD -->|Lifecycle Hooks| EC2[Amazon EC2 Ubuntu 24.04<br/>Docker Runtime :5000]
     DH -.->|Pull Latest Image| EC2
+```
+
+aws-cicd-cloud-telemetry-pipeline/
+├── README.md
+├── app.py               # Multi-route Flask telemetry microservice & UI dashboard
+├── test_app.py          # Automated pytest unit test suite
+├── requirements.txt     # Pinned Python dependencies (Flask==3.0.3)
+├── Dockerfile           # Lightweight python:3.11-slim container definition
+├── buildspec.yml        # AWS CodeBuild CI instructions (test, build, push)
+├── appspec.yml          # AWS CodeDeploy CD instructions & file permissions
+├── start_container.sh   # Pulls latest DockerHub image and runs container on port 5000
+└── stop_container.sh    # Idempotent cleanup of previous running container
 
 
 # AWS Continuous Integration Demo
